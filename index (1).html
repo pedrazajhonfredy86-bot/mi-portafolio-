@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Hace que la página se adapte al ancho del celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhon Freddy Pedraza | Desarrollador web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header id="inicio">
+        <h1>Jhon Freddy Pedraza</h1>
+        <p><strong>Desarrollador web en formación</strong> | SENA - CTMA</p>
+        <p>Busco mi etapa productiva en desarrollo web</p>
+    </header>
+
+    <!-- MENÚ: en celular se muestra con el botón hamburguesa -->
+    <nav aria-label="Menú principal">
+        <button class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu-lista">
+            <span class="menu-icono" aria-hidden="true"></span>
+            Menú
+        </button>
+
+        <ul id="menu-lista">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#presentacion">Presentación</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="https://github.com/pedrazajhonfredy86-bot" target="_blank" rel="noopener noreferrer">Mi GitHub</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- 1. PRESENTACIÓN -->
+        <section id="presentacion">
+            <h2>Presentación</h2>
+            <h3>¿Quién soy?</h3>
+            <p>Hola, soy Jhon Freddy Pedraza. Soy técnico en Mantenimiento de Sistemas y aprendiz de desarrollo de software en el SENA - CTMA. Construyo páginas web adaptables a celular y quiero aportar y seguir aprendiendo en un equipo.</p>
+
+            <!-- Foto con su título -->
+            <div class="fotos">
+                    <figure>
+                    <figcaption>Último día estando en el colegio</figcaption>
+                    <img src="assets/colegio.jpg.jpg" alt="Último día en el colegio">
+                </figure>
+            </div>
+
+            <h4>Mi perfil técnico</h4>
+            <p>Me apasiona la estructuración web semántica para mejorar la accesibilidad.</p>
+
+            <h4>Mis intereses</h4>
+            <ul>
+                <li>Lógica de programación</li>
+                <li>El voleibol</li>
+                <li>Cocinar</li>
+            </ul>
+        </section>
+
+        <!-- 2. HABILIDADES -->
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <article>
+                <h3>Mis habilidades</h3>
+                <ul>
+                    <li><strong>Desarrollo web:</strong> HTML semántico, CSS (Flexbox y Grid), JavaScript básico</li>
+                    <li><strong>Herramientas:</strong> Git y GitHub</li>
+                    <li><strong>Soporte:</strong> Mantenimiento de sistemas</li>
+                    <li><strong>Bases de datos:</strong> SQL</li>
+                    <li><strong>Lógica de programación</strong></li>
+                </ul>
+
+                <h4>En aprendizaje</h4>
+                <ul>
+                    <li>JavaScript más avanzado</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- 3. PROYECTOS -->
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+
+            <article>
+                <h3>Proyecto 1: Mi portafolio web</h3>
+                <p>Página adaptable a celular, con <strong>HTML semántico</strong>, menú en JavaScript y animaciones en CSS.</p>
+                <a href="https://github.com/pedrazajhonfredy86-bot/mi-portafolio-" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
+            </article>
+
+            <article>
+                <h3>Proyecto 2: Proyecto final de Matemáticas</h3>
+                <a href="https://github.com/pedrazajhonfredy86-bot/proyecto-python-matematicas" target="_blank" rel="noopener noreferrer">Documento de trabajo matemáticas</a>
+            </article>
+        </section>
+
+        <!-- 4. CONTACTO: los botones tienen el mismo tamaño -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contacto">
+                <a class="boton" href="mailto:pedrazajhon45@gmail.com">✉️ Correo</a>
+                <a class="boton" href="tel:+573234925903">📱 323 492 5903</a>
+                <a class="boton" href="https://wa.me/573234925903" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            </div>
+        </section>
+
+        <!-- CONTENIDO COMPLEMENTARIO -->
+        <aside>
+            <h3>Contenido Complementario</h3>
+            <ul>
+                <li><a href="https://github.com/pedrazajhonfredy86-bot" target="_blank" rel="noopener noreferrer">Mi perfil de GitHub</a></li>
+                <li><a href="https://sena.edu.co" target="_blank" rel="noopener noreferrer">Portal SENA</a></li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>© 2026 Jhon Freddy Pedraza</p>
+    </footer>
+
+    <script>
+        // JavaScript del menú hamburguesa (solo se ve en celular)
+
+        const boton = document.getElementById("menu-boton");
+        const lista = document.getElementById("menu-lista");
+
+        // Abre o cierra el menú al tocar el botón
+        function alternarMenu() {
+            const estaAbierto = lista.classList.toggle("abierto");
+            boton.classList.toggle("activo", estaAbierto);
+            boton.setAttribute("aria-expanded", estaAbierto);
+        }
+
+        // Cierra el menú (se usa al elegir una opción)
+        function cerrarMenu() {
+            lista.classList.remove("abierto");
+            boton.classList.remove("activo");
+            boton.setAttribute("aria-expanded", "false");
+        }
+
+        boton.addEventListener("click", alternarMenu);
+
+        // Al tocar cualquier enlace del menú, se cierra
+        const enlaces = lista.querySelectorAll("a");
+        enlaces.forEach(function (enlace) {
+            enlace.addEventListener("click", cerrarMenu);
+        });
+    </script>
+</body>
+</html>
